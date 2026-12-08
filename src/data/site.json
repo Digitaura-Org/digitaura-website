@@ -17,92 +17,18 @@
       "value": "95 %"
     }
   ],
-  "skills": [
-    {
-      "name": "Bootstrap",
-      "description": "Bootstrap is a free and open-source CSS framework directed at responsive, mobile-first front-end web development.",
-      "value": 75
-    },
-    {
-      "name": "Css",
-      "description": "Css is the language for describing the presentation of Web pages, including colors, layout, and fonts.",
-      "value": 70
-    },
-    {
-      "name": "Html",
-      "description": "Html is the standard markup language for creating web pages.",
-      "value": 80
-    },
-    {
-      "name": "JavaScript",
-      "description": "JavaScript is the programming language of the Web.",
-      "value": 70
-    },
-    {
-      "name": "jQuery",
-      "description": "jQuery is a fast, small, and feature-rich JavaScript library.",
-      "value": 75
-    },
-    {
-      "name": "Laravel",
-      "description": "Laravel is a web application framework with expressive, elegant syntax.",
-      "value": 90
-    },
-    {
-      "name": "MySQL",
-      "description": "MySQL is a relational database management system.",
-      "value": 70
-    },
-    {
-      "name": "PHP",
-      "description": "PHP is a server-side scripting language designed for web development.",
-      "value": 70
-    },
-    {
-      "name": "React Js",
-      "description": "React.js  is an open-source frontend JavaScript library used primarily for building interactive user interfaces (UIs) for websites and single-page applications",
-      "value": 70
-    },
-    {
-      "name": "Tailwind",
-      "description": "Tailwind is a utility-first CSS framework for rapidly building custom designs.",
-      "value": 70
-    },
-    {
-      "name": "Vue.js",
-      "description": "Vue.js is a progressive JavaScript framework for building user interfaces.",
-      "value": 60
-    }
-  ],
-  "timeline": [
-    {
-      "title": "Backend Developer",
-      "organization": "Jmskef",
-      "description": "",
-      "startDate": "Aug 2023",
-      "endDate": "Oct 2023"
-    },
-    {
-      "title": "Full Stack Developer",
-      "organization": "Elite Academy",
-      "description": "",
-      "startDate": "Dec 2023",
-      "endDate": "Present"
-    },
-    {
-      "title": "Full Stack Developer",
-      "organization": "Quantum Technical",
-      "description": "",
-      "startDate": "Dec 2025",
-      "endDate": "Present"
-    },
-    {
-      "title": "Full Stack Developer",
-      "organization": "Support Plus",
-      "description": "",
-      "startDate": "Apr 2026",
-      "endDate": "Jun 2026"
-    }
+  "technologies": [
+    "Bootstrap",
+    "Css",
+    "Html",
+    "JavaScript",
+    "jQuery",
+    "Laravel",
+    "MySQL",
+    "PHP",
+    "React Js",
+    "Tailwind",
+    "Vue.js"
   ],
   "clients": [
     {

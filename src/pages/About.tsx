@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
-import { Target, Users, Zap, Award, Heart, Globe, Briefcase } from "lucide-react";
-import { facts, skills, timeline } from "@/data/site";
+import { Target, Users, Zap, Award, Heart, Globe } from "lucide-react";
+import { companyStats, technologies } from "@/data/site";
 
 const values = [
   {
@@ -109,7 +109,7 @@ const About = () => {
                 </div>
                 <div className="absolute bottom-6 left-6 right-6 bg-background/80 backdrop-blur-sm p-6 rounded-2xl">
                   <div className="grid grid-cols-2 gap-4 text-center">
-                    {facts.map((fact) => (
+                    {companyStats.map((fact) => (
                       <div key={fact.title}>
                         <div className="text-3xl font-bold text-gradient">{fact.value}</div>
                         <div className="text-sm text-muted-foreground">{fact.title}</div>
@@ -163,7 +163,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Experience Section */}
+      {/* Technologies Section */}
       <section className="py-24 bg-card">
         <div className="container mx-auto px-6">
           <motion.div
@@ -173,82 +173,28 @@ const About = () => {
             className="text-center mb-16"
           >
             <span className="text-primary font-medium text-sm tracking-wider uppercase">
-              Experience
+              Technologies
             </span>
             <h2 className="text-4xl font-bold mt-4">
-              Where We've <span className="text-gradient">Worked</span>
+              What We <span className="text-gradient">Build With</span>
             </h2>
           </motion.div>
 
-          <ol className="max-w-3xl mx-auto relative border-l border-border ml-3 md:mx-auto">
-            {timeline.map((entry, index) => (
-              <motion.li
-                key={`${entry.organization}-${entry.startDate}`}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative pl-8 pb-10 last:pb-0"
-              >
-                <span className="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-card" />
-                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-                  <Briefcase size={14} className="text-primary" />
-                  {entry.startDate} – {entry.endDate}
-                </div>
-                <h3 className="text-xl font-semibold">{entry.title}</h3>
-                <p className="text-primary font-medium">{entry.organization}</p>
-                {entry.description && (
-                  <p className="text-muted-foreground text-sm mt-2">{entry.description}</p>
-                )}
-              </motion.li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section className="py-24">
-        <div className="container mx-auto px-6">
-          <motion.div
+          <motion.ul
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto"
           >
-            <span className="text-primary font-medium text-sm tracking-wider uppercase">
-              Skills
-            </span>
-            <h2 className="text-4xl font-bold mt-4">
-              Our <span className="text-gradient">Tech Stack</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl mx-auto">
-            {[...skills].sort((a, b) => b.value - a.value).map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: (index % 2) * 0.1 }}
-                title={skill.description}
+            {technologies.map((name) => (
+              <li
+                key={name}
+                className="px-6 py-3 bg-background rounded-xl border border-border font-medium"
               >
-                <div className="flex justify-between mb-2">
-                  <span className="font-semibold">{skill.name}</span>
-                  <span className="text-sm text-muted-foreground">{skill.value}%</span>
-                </div>
-                <div className="h-2 rounded-full bg-secondary overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.value}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-orange-400"
-                  />
-                </div>
-              </motion.div>
+                {name}
+              </li>
             ))}
-          </div>
+          </motion.ul>
         </div>
       </section>
     </Layout>

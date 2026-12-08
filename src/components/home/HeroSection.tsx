@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Code2, Sparkles } from "lucide-react";
 import { useHeroParallax } from "@/hooks/useParallax";
-import { facts } from "@/data/site";
+import { companyStats } from "@/data/site";
 
 const HeroSection = () => {
   const { backgroundY, contentY, opacity, scale } = useHeroParallax();
@@ -135,7 +135,7 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8"
           >
-            {facts.map((stat) => (
+            {companyStats.map((stat) => (
               <div key={stat.title} className="text-center">
                 <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">
                   {stat.value}

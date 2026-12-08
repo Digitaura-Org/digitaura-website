@@ -20,11 +20,11 @@ export interface BlogPost {
   tags: string[];
 }
 
-/** The portfolio API has no author per article; they're all written by Kareem. */
+/** Articles are published under the company's name. */
 export const blogAuthor = {
-  name: "Kareem Shaban",
-  role: "Full Stack Developer",
-  initials: "KS",
+  name: "Digitaura Team",
+  role: "Engineering",
+  initials: "DA",
 };
 
 export const blogPosts: BlogPost[] = blogData;

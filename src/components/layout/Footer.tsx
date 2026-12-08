@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Github, Linkedin, Instagram, Youtube } from "lucide-react";
+import { Mail, Phone, MapPin, Instagram, Youtube } from "lucide-react";
 import { socialLinks } from "@/data/site";
 import logo from "@/assets/logo.png";
 
@@ -19,8 +19,6 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               {[
-                { href: socialLinks.github, label: "GitHub", Icon: Github },
-                { href: socialLinks.linkedin, label: "LinkedIn", Icon: Linkedin },
                 { href: socialLinks.instagram, label: "Instagram", Icon: Instagram },
                 { href: socialLinks.youtube, label: "YouTube", Icon: Youtube },
               ].map(({ href, label, Icon }) => (

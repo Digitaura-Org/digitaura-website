@@ -3,7 +3,9 @@ import HeroSection from "@/components/home/HeroSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import AboutPreview from "@/components/home/AboutPreview";
 import ProjectsPreview from "@/components/home/ProjectsPreview";
-import TestimonialsSection from "@/components/home/TestimonialsSection";
+// Testimonials are hidden for now; uncomment here and below to show them again.
+// import TestimonialsSection from "@/components/home/TestimonialsSection";
+import ClientsSection from "@/components/home/ClientsSection";
 import CTASection from "@/components/home/CTASection";
 
 const Index = () => {
@@ -13,7 +15,8 @@ const Index = () => {
       <ServicesSection />
       <AboutPreview />
       <ProjectsPreview />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
+      <ClientsSection />
       <CTASection />
     </Layout>
   );

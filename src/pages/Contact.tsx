@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
-import { Mail, Phone, MapPin, Send, CheckCircle, Github, Linkedin, Instagram, Youtube } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle, Instagram, Youtube } from "lucide-react";
 import { socialLinks } from "@/data/site";
 import { useToast } from "@/hooks/use-toast";
 
@@ -183,8 +183,6 @@ const Contact = () => {
                 <h3 className="font-semibold mb-4">Follow Us</h3>
                 <div className="flex flex-wrap gap-3">
                   {[
-                    { href: socialLinks.github, label: "GitHub", Icon: Github },
-                    { href: socialLinks.linkedin, label: "LinkedIn", Icon: Linkedin },
                     { href: socialLinks.instagram, label: "Instagram", Icon: Instagram },
                     { href: socialLinks.youtube, label: "YouTube", Icon: Youtube },
                   ].map(({ href, label, Icon }) => (

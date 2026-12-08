@@ -6,8 +6,8 @@
  *
  * - Projects  -> src/data/projects.json, images in public/projects/<slug>/
  * - Articles  -> src/data/blog.json,     images in public/blog/<slug>/
- * - Facts, skills, timeline and clients -> src/data/site.json,
- *                                          client logos in public/clients/
+ * - Facts, technologies (skill names) and clients -> src/data/site.json,
+ *   client logos in public/clients/
  *
  * Images already on disk are reused (file names come from a hash of the source URL),
  * and image files that are no longer referenced are removed.
@@ -216,8 +216,8 @@ async function writeJson(name, value) {
 
 async function main() {
   console.log(`Fetching ${API}`);
-  const [apiProjects, apiArticles, apiClients, apiFacts, apiSkills, apiTimeline] = await Promise.all(
-    ["projects", "articles", "clients", "facts", "skills", "timeline"].map(getJson),
+  const [apiProjects, apiArticles, apiClients, apiFacts, apiSkills] = await Promise.all(
+    ["projects", "articles", "clients", "facts", "skills"].map(getJson),
   );
 
   console.log(`\nProjects (${apiProjects.length})`);
@@ -240,16 +240,7 @@ async function main() {
 
   const site = {
     facts: apiFacts.map((f) => ({ title: f.title, value: f.value })),
-    skills: apiSkills.map((s) => ({ name: s.name, description: s.description ?? "", value: Number(s.value) || 0 })),
-    timeline: [...apiTimeline]
-      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-      .map((t) => ({
-        title: t.title,
-        organization: t.organization ?? "",
-        description: t.description ?? "",
-        startDate: t.startDate ?? "",
-        endDate: t.endDate ?? "",
-      })),
+    technologies: apiSkills.map((s) => s.name),
     clients,
   };
 
@@ -263,7 +254,7 @@ async function main() {
 
   console.log(
     `\nSynced ${projects.length} projects, ${articles.length} articles, ${clients.length} clients, ` +
-      `${site.facts.length} facts, ${site.skills.length} skills, ${site.timeline.length} timeline entries\n` +
+      `${site.facts.length} facts, ${site.technologies.length} technologies\n` +
       `Wrote ${written.join(", ")}\n` +
       `Images: ${stats.downloaded} downloaded, ${stats.reused} unchanged, ` +
       `${stats.failed} skipped, ${removed} removed`,
